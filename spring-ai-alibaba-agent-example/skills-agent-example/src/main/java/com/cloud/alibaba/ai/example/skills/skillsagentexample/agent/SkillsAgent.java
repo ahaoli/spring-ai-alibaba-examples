@@ -40,13 +40,13 @@ public class SkillsAgent {
         } catch (IOException e) {
             logger.error("Failed to list directory", e);
         }
-
-        SkillsInterceptor interceptor = SkillsInterceptor.builder()
-            .userSkillsDirectory(skillsPath.toString())
-            .autoScan(true)
-            .build();
-
-        logger.info("Skills loaded: {}", interceptor.getSkillCount());
+        SkillsInterceptor interceptor = SkillsInterceptor.builder().build();
+//        SkillsInterceptor interceptor = SkillsInterceptor.builder()
+//            .userSkillsDirectory(skillsPath.toString())
+//            .autoScan(true)
+//            .build();
+//
+//        logger.info("Skills loaded: {}", interceptor.getSkillCount());
 
         List<ToolCallback> tools = new ArrayList<>();
         tools.add(ReadFileTool.createReadFileToolCallback(ReadFileTool.DESCRIPTION));
